@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>System Logs - Calculus Quest</title>
+  <link rel="stylesheet" href="../shared/common.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div class="layout">
+    <div class="sidebar">
+      <h3>fx Calculus Quest</h3>
+      <div id="nav"></div>
+      <a class="logout" id="logoutBtn">Log Out</a>
+    </div>
+    <div>
+      <div class="topbar" id="topbar"></div>
+      <div class="main">
+        <h2>System logs</h2>
+        <p>Monitor teachers, complaint officers and all users.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>User</th>
+              <th>Role</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="logsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <script src="../shared/app.js"></script>
+  <script src="logs.js"></script>
+</body>
+</html>

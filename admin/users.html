@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Users - Calculus Quest</title>
+  <link rel="stylesheet" href="../shared/common.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div class="layout">
+    <div class="sidebar">
+      <h3>fx Calculus Quest</h3>
+      <div id="nav"></div>
+      <a class="logout" id="logoutBtn">Log Out</a>
+    </div>
+    <div>
+      <div class="topbar" id="topbar"></div>
+      <div class="main">
+        <h2>Users</h2>
+        <div class="card">
+          <form id="userForm" novalidate>
+            <div class="form-group">
+              <label for="newName">Full name</label>
+              <input type="text" id="newName">
+              <span class="error" id="newNameError"></span>
+            </div>
+            <div class="form-group">
+              <label for="newEmail">Email</label>
+              <input type="text" id="newEmail">
+              <span class="error" id="newEmailError"></span>
+            </div>
+            <div class="form-group">
+              <label for="newRole">Role</label>
+              <select id="newRole">
+                <option value="">Select</option>
+                <option value="student">Student</option>
+                <option value="teacher">Teacher</option>
+                <option value="officer">Complaint Officer</option>
+                <option value="admin">Admin</option>
+              </select>
+              <span class="error" id="newRoleError"></span>
+            </div>
+            <div class="form-group">
+              <label for="newPass">Password</label>
+              <input type="password" id="newPass">
+              <span class="error" id="newPassError"></span>
+            </div>
+            <button type="submit">Add user</button>
+          </form>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Role</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="usersBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <script src="../shared/app.js"></script>
+  <script src="users.js"></script>
+</body>
+</html>

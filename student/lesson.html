@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Lesson - Calculus Quest</title>
+  <link rel="stylesheet" href="../shared/common.css">
+  <link rel="stylesheet" href="student.css">
+</head>
+<body>
+  <div class="layout">
+    <div class="sidebar">
+      <h3>fx Calculus Quest</h3>
+      <div id="nav"></div>
+      <a class="logout" id="logoutBtn">Log Out</a>
+    </div>
+    <div>
+      <div class="topbar" id="topbar"></div>
+      <div class="main">
+        <h2 id="lessonHeading">Lesson</h2>
+        <div class="card">
+          <h3>The rule</h3>
+          <p class="formula" id="lessonRule"></p>
+          <p id="lessonText"></p>
+        </div>
+        <div class="card">
+          <h3>Worked examples</h3>
+          <div id="lessonExamples"></div>
+        </div>
+        <div class="card">
+          <h3>Remember</h3>
+          <p id="lessonTip"></p>
+        </div>
+        <div class="row">
+          <button id="startQuizBtn">Start practice</button>
+          <button class="light" id="backLearnBtn">Back to levels</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../shared/app.js"></script>
+  <script src="lesson.js"></script>
+</body>
+</html>

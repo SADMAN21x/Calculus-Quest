@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Results - Calculus Quest</title>
+  <link rel="stylesheet" href="../shared/common.css">
+  <link rel="stylesheet" href="student.css">
+</head>
+<body>
+  <div class="layout">
+    <div class="sidebar">
+      <h3>fx Calculus Quest</h3>
+      <div id="nav"></div>
+      <a class="logout" id="logoutBtn">Log Out</a>
+    </div>
+    <div>
+      <div class="topbar" id="topbar"></div>
+      <div class="main">
+        <h2>Exam results</h2>
+
+        <div id="emptyResults" class="card hidden">
+          <p>No results yet. Finish a level in Learn and your score will appear here.</p>
+          <a href="learn.html"><button type="button">Go to Learn</button></a>
+        </div>
+
+        <div id="resultsContent">
+          <div class="grid">
+            <div class="card"><small>Attempts</small><b class="stat" id="resAttempts">0</b></div>
+            <div class="card"><small>Levels passed</small><b class="stat" id="resPassed">0 / 0</b></div>
+            <div class="card"><small>Average score</small><b class="stat" id="resAverage">0%</b></div>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Course</th>
+                <th>Level</th>
+                <th>Score</th>
+                <th>Result</th>
+                <th>Stars</th>
+              </tr>
+            </thead>
+            <tbody id="resultsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../shared/app.js"></script>
+  <script src="results.js"></script>
+</body>
+</html>
