@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Practice - Calculus Quest</title>
+  <link rel="stylesheet" href="../shared/common.css">
+  <link rel="stylesheet" href="student.css">
+</head>
+<body>
+  <div class="layout">
+    <div class="sidebar">
+      <h3>fx Calculus Quest</h3>
+      <div id="nav"></div>
+      <a class="logout" id="logoutBtn">Log Out</a>
+    </div>
+    <div>
+      <div class="topbar" id="topbar"></div>
+      <div class="main">
+        <div id="overviewSection">
+          <div class="banner">
+            <h2>Practice</h2>
+            <p>Sharpen your skills with mixed questions, then see what a derivative looks like on a graph.</p>
+          </div>
+
+          <div class="grid">
+            <div class="card"><small>Questions answered</small><b class="stat" id="pAns">0</b></div>
+            <div class="card"><small>Correct answers</small><b class="stat" id="pOk">0</b></div>
+            <div class="card"><small>Accuracy</small><b class="stat" id="pAcc">0%</b></div>
+          </div>
+
+          <div class="card">
+            <h3>Quick practice</h3>
+            <p>Five random questions from the levels you have unlocked. Each correct answer gives +5 XP.</p>
+            <button id="startPracticeBtn">Start quick practice</button>
+          </div>
+
+          <div class="card">
+            <h3>Graph explorer</h3>
+            <p>Choose a function and move the slider. The orange line touches the curve at the red point, and its slope is the derivative at that point.</p>
+            <div class="row">
+              <label>Function
+                <select id="fn">
+                  <option>x^2</option>
+                  <option>x^3</option>
+                  <option>sin x</option>
+                  <option>e^x</option>
+                  <option>0.5x^3 - 2x</option>
+                </select>
+              </label>
+              <label>x = <b id="xLabel">1.0</b>
+                <input type="range" id="x0" min="-4" max="4" step="0.1" value="1">
+              </label>
+            </div>
+            <canvas id="cv" width="720" height="380" role="img" aria-label="Graph of the chosen function with its tangent line"></canvas>
+            <div id="info"></div>
+          </div>
+        </div>
+
+        <div id="runSection" class="hidden">
+          <h2 id="runTitle">Quick practice</h2>
+          <div class="card">
+            <small id="runFrom"></small>
+            <h3 id="runQuestion"></h3>
+            <form id="practiceForm" novalidate>
+              <div class="form-group">
+                <input type="text" id="pans" placeholder="Your answer, e.g. 3x^2">
+                <span class="error" id="pansError"></span>
+              </div>
+              <p id="runFeedback"></p>
+              <button type="submit" id="runBtn">Check</button>
+            </form>
+          </div>
+        </div>
+
+        <div id="endSection" class="card hidden">
+          <h2>Practice complete!</h2>
+          <p id="endPracticeText"></p>
+          <div class="row">
+            <button id="againBtn">Practise again</button>
+            <button class="light" id="backPracticeBtn">Back to practice</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../shared/app.js"></script>
+  <script src="practice.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz - Calculus Quest</title>
+  <link rel="stylesheet" href="../shared/common.css">
+  <link rel="stylesheet" href="student.css">
+</head>
+<body>
+  <div class="layout">
+    <div class="sidebar">
+      <h3>fx Calculus Quest</h3>
+      <div id="nav"></div>
+      <a class="logout" id="logoutBtn">Log Out</a>
+    </div>
+    <div>
+      <div class="topbar" id="topbar"></div>
+      <div class="main">
+        <h2 id="quizHeader">Quiz</h2>
+
+        <div class="card" id="questionBox">
+          <h3 id="questionText"></h3>
+          <form id="quizForm" novalidate>
+            <div class="form-group">
+              <input type="text" id="ans" placeholder="Your answer, e.g. 3x^2">
+              <span class="error" id="ansError"></span>
+            </div>
+            <p id="feedbackText"></p>
+            <button type="submit" id="submitBtn">Check</button>
+          </form>
+        </div>
+
+        <p id="reviewLinkWrap"><a href="lesson.html">Review the lesson</a></p>
+
+        <div class="card hidden" id="resultBox">
+          <h2 id="endTitle"></h2>
+          <p id="endSummary"></p>
+          <button id="doneBackBtn">Back to levels</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../shared/app.js"></script>
+  <script src="quiz.js"></script>
+</body>
+</html>
