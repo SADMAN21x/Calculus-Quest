@@ -1,0 +1,4 @@
+# Upload folder-e PHP file chalte dibe na
+<FilesMatch "\.(php|phtml|phar)$">
+    Require all denied
+</FilesMatch>
