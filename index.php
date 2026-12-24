@@ -1,11 +1,5 @@
 <?php
-// Entry point and router. Every request arrives here and this file only decides
-// which controller should handle it. No HTML and no data in this file.
-//   index.php                          -> login page (or your dashboard when you are logged in)
-//   index.php?c=student&a=learn        -> StudentController, action "learn"
-//   index.php?c=student&a=doPost       -> StudentController, action "doPost"  (POST only)
-// Week 10: session_start() comes first, before any output.
-// PHP keeps the session ID in a cookie named PHPSESSID.
+
 session_start();
 
 require_once __DIR__ . "/config.php";
