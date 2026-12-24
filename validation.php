@@ -1,6 +1,4 @@
 <?php
-// Validation rules. Every function returns an error message, or "" when the value is fine.
-// (Week 9: validate = is it acceptable?  The rules are the same as the browser-side checks.)
 
 function check_name(string $v): string
 {
@@ -50,7 +48,6 @@ function check_required(string $v, string $label): string
     return $v === "" ? $label . " is required." : "";
 }
 
-// The value must be one of the allowed values
 function check_choice(string $v, array $allowed, string $message): string
 {
     foreach ($allowed as $item) {
@@ -68,8 +65,6 @@ function check_mobile(string $v): string
     return "";
 }
 
-// Week 9 upload rule: check the error code, the size and the file type.
-// Returns ["error" => message or "", "ext" => jpg, png or gif]
 function check_picture(?array $file): array
 {
     $none = ["error" => "", "ext" => ""];
@@ -90,7 +85,6 @@ function check_picture(?array $file): array
         $none["error"] = "Only JPG, PNG or GIF pictures are allowed.";
         return $none;
     }
-    // look inside the file: a renamed text file is not an image
     if (@getimagesize($file["tmp_name"]) === false) {
         $none["error"] = "This file is not a real JPG, PNG or GIF picture.";
         return $none;
