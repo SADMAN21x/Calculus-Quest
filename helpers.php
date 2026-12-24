@@ -1,15 +1,10 @@
 <?php
-// Plain helper functions used by index.php, the controllers and the views.
 
-/* ---------- output ---------- */
-
-// Always escape what you print (Week 8 and Week 9: htmlspecialchars)
 function e($value): string
 {
     return htmlspecialchars((string) $value, ENT_QUOTES, "UTF-8");
 }
 
-// url("student/learn", ["level" => 3]) gives index.php?c=student&a=learn&level=3
 function url(string $route, array $params = []): string
 {
     $parts = explode("/", $route);
@@ -33,9 +28,6 @@ function not_found(): void
     exit;
 }
 
-/* ---------- AJAX and JSON (Week 12) ---------- */
-
-// assets/js/ajax.js adds ajax=1 to the data it posts
 function is_ajax(): bool
 {
     return isset($_POST["ajax"]);
@@ -49,7 +41,6 @@ function json_reply(array $data, int $status = 200): void
     exit;
 }
 
-/* ---------- input (Week 9: test_input) ---------- */
 
 function test_input($data)
 {
@@ -58,14 +49,12 @@ function test_input($data)
     return $data;
 }
 
-// A text value from the form or the URL. Anything that is not text becomes "".
 function input_text(string $key): string
 {
     $value = $_POST[$key] ?? $_GET[$key] ?? "";
     return is_string($value) ? test_input($value) : "";
 }
 
-// Passwords are not trimmed
 function input_raw(string $key): string
 {
     $value = $_POST[$key] ?? "";
@@ -76,8 +65,6 @@ function input_int(string $key): int
 {
     return (int) input_text($key);
 }
-
-/* ---------- flash message (one message shown after a redirect) ---------- */
 
 function set_flash(string $type, string $message): void
 {
@@ -91,7 +78,6 @@ function take_flash(): ?array
     return $flash;
 }
 
-/* ---------- form token (Week 13: CSRF) ---------- */
 
 function csrf_token(): string
 {
@@ -101,13 +87,11 @@ function csrf_token(): string
     return $_SESSION["csrf"];
 }
 
-// Every POST form contains this hidden field
 function csrf_field(): string
 {
     return '<input type="hidden" name="_token" value="' . e(csrf_token()) . '">';
 }
 
-// Every action that changes data must be a POST with the right token
 function require_post(): void
 {
     if ($_SERVER["REQUEST_METHOD"] !== "POST") {
@@ -123,8 +107,6 @@ function require_post(): void
     }
 }
 
-/* ---------- who is logged in (Week 10: sessions) ---------- */
-
 function current_user(mysqli $conn): ?array
 {
     if (!isset($_SESSION["user_id"])) {
@@ -132,7 +114,7 @@ function current_user(mysqli $conn): ?array
     }
     $users = new User($conn);
     $user = $users->find((int) $_SESSION["user_id"]);
-    if ($user === null) {                    // the account was deleted
+    if ($user === null) {                 
         unset($_SESSION["user_id"]);
     }
     return $user;
@@ -143,7 +125,6 @@ function dashboard_route(string $role): string
     return $role . "/dashboard";
 }
 
-// The guard at the top of every protected action
 function require_login(mysqli $conn, array $roles = []): array
 {
     $user = current_user($conn);
@@ -159,7 +140,6 @@ function require_login(mysqli $conn, array $roles = []): array
     return $user;
 }
 
-// Logout (Week 10): remove the variables, destroy the session, expire its cookie
 function end_session(): void
 {
     session_unset();
@@ -176,8 +156,6 @@ function go_home(mysqli $conn): void
     redirect("auth/login");
 }
 
-/* ---------- small helpers ---------- */
-
 function write_log(mysqli $conn, ?array $user, string $message): void
 {
     $logs = new ActivityLog($conn);
@@ -189,7 +167,6 @@ function user_level(int $xp): int
     return (int) ($xp / 100) + 1;
 }
 
-// " selected" when the old value of a <select> matches this option
 function selected(array $old, string $key, string $value): string
 {
     return (($old[$key] ?? "") === $value) ? " selected" : "";
