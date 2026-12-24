@@ -1,0 +1,251 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f3f2fb;
+  color: #1e1b4b;
+  margin: 0;
+}
+.hidden {
+  display: none !important;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  min-height: 100vh;
+}
+.sidebar {
+  background-color: #1e1537;
+  color: white;
+  padding: 20px 12px;
+}
+.sidebar h3 {
+  margin-top: 0;
+  padding-left: 12px;
+}
+h2 {
+  margin-top: 0;
+}
+.banner p {
+  margin: 0;
+}
+#nav a {
+  display: block;
+  color: #cfc8ee;
+  padding: 10px 12px;
+  border-radius: 6px;
+  margin-bottom: 4px;
+  text-decoration: none;
+  font-weight: bold;
+}
+#nav a.active {
+  background-color: #7c3aed;
+  color: white;
+}
+.logout {
+  color: #cfc8ee;
+  display: block;
+  padding: 10px 12px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-top: 10px;
+}
+.topbar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 28px;
+  font-weight: bold;
+}
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #7c3aed;
+  color: white;
+  display: inline-block;
+  text-align: center;
+  line-height: 36px;
+  overflow: hidden;
+}
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.main {
+  padding: 0 28px 40px 28px;
+}
+.banner {
+  background-color: #ede9fe;
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 16px;
+}
+.banner h2 {
+  margin: 0 0 4px 0;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.card {
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+.card b.stat {
+  display: block;
+  font-size: 24px;
+  margin-top: 4px;
+}
+.bar {
+  background-color: #e9e5fb;
+  border-radius: 10px;
+  height: 10px;
+  overflow: hidden;
+  margin: 8px 0;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  background-color: #10b981;
+}
+.form-group {
+  margin-bottom: 15px;
+}
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+input[type="text"],
+input[type="password"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  padding: 8px;
+  border: 2px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+}
+.error {
+  display: block;
+  color: red;
+  font-size: 13px;
+  margin-top: 4px;
+}
+.errorBorder {
+  border-color: red !important;
+}
+.successBorder {
+  border-color: green !important;
+}
+button {
+  padding: 10px 16px;
+  background-color: #6d28d9;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+}
+button:hover {
+  background-color: #4c1d95;
+}
+button:disabled {
+  background-color: #cccccc;
+  color: #666666;
+  cursor: not-allowed;
+}
+button.danger {
+  background-color: #dc2626;
+}
+button.light {
+  background-color: #ede9fe;
+  color: #6d28d9;
+}
+a {
+  color: #6d28d9;
+  cursor: pointer;
+  font-weight: bold;
+  text-decoration: none;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #ffffff;
+  margin-bottom: 14px;
+}
+th,
+td {
+  text-align: left;
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+}
+.row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.comment {
+  margin-left: 16px;
+  margin-top: 6px;
+  color: #6b7280;
+  font-size: 14px;
+}
+@media (max-width: 800px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+/* ---- added for the PHP MVC version ---- */
+a.node {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+.flash {
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 14px;
+  font-weight: bold;
+}
+.flash.ok {
+  background-color: #dcfce7;
+  border: 1px solid #16a34a;
+  color: #166534;
+}
+.flash.err {
+  background-color: #fee2e2;
+  border: 1px solid #dc2626;
+  color: #991b1b;
+}
+form.inline {
+  display: inline;
+  margin: 0;
+}
+form.inline input[type="text"] {
+  width: auto;
+  display: inline-block;
+}
+.logout-link {
+  color: #cfc8ee;
+  display: block;
+  padding: 10px 12px;
+  font-weight: bold;
+  margin-top: 10px;
+  text-decoration: none;
+}
+.sms-row input[type="text"] {
+  width: 150px;
+}
