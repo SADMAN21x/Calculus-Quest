@@ -1,11 +1,7 @@
--- Calculus Quest (PHP MVC version) - database setup.
--- phpMyAdmin -> Import. Safe to run again: it never deletes your users, posts or complaints.
--- It works on a new database and on the database you already have (users, courses ...).
 
 CREATE DATABASE IF NOT EXISTS calculus_quest CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE calculus_quest;
 
-/* ---------- tables that may already exist (same definitions as before) ---------- */
 CREATE TABLE IF NOT EXISTS users (
   id INT AUTO_INCREMENT PRIMARY KEY,
   name VARCHAR(100) NOT NULL,
@@ -103,13 +99,12 @@ CREATE TABLE IF NOT EXISTS sms_log (
   FOREIGN KEY (officer_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
-/* ---------- lesson fields on levels, and several accepted answers per task ---------- */
 ALTER TABLE course_levels ADD COLUMN IF NOT EXISTS position INT NOT NULL DEFAULT 0;
 ALTER TABLE course_levels ADD COLUMN IF NOT EXISTS rule_text VARCHAR(255) NULL;
 ALTER TABLE course_levels ADD COLUMN IF NOT EXISTS explanation TEXT NULL;
 ALTER TABLE course_levels ADD COLUMN IF NOT EXISTS tip VARCHAR(255) NULL;
 ALTER TABLE course_tasks MODIFY answer VARCHAR(100) NOT NULL DEFAULT '';
--- levels made earlier by test forms (position 0) go to the end
+
 UPDATE course_levels SET position = 1000 + id WHERE position = 0;
 
 CREATE TABLE IF NOT EXISTS course_task_answers (
@@ -128,7 +123,6 @@ CREATE TABLE IF NOT EXISTS level_examples (
   FOREIGN KEY (level_id) REFERENCES course_levels(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
-/* ---------- student progress, likes and logs ---------- */
 CREATE TABLE IF NOT EXISTS level_completions (
   user_id INT NOT NULL,
   level_id INT NOT NULL,
@@ -171,14 +165,11 @@ CREATE TABLE IF NOT EXISTS system_logs (
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
-/* ---------- demo accounts (only added when the email is not there yet) ---------- */
-
 INSERT IGNORE INTO users (name, email, password, role) VALUES ('Admin', 'admin@cq.com', '$2y$10$q5cDJVAcXvnpy6qOAQ.Eru.q0vuNo4mAGXmI2QcYsRqCnHTf7OPza', 'admin');
 INSERT IGNORE INTO users (name, email, password, role) VALUES ('Prof Rahman', 'teacher@cq.com', '$2y$10$jg23PiU6Y6Te5ILhtS67aeF2DCUcg8jcxMdXc/ohFR9PWncxjl1Ja', 'teacher');
 INSERT IGNORE INTO users (name, email, password, role) VALUES ('Sadman', 'student@cq.com', '$2y$10$D.PllZ90XhcZeK/DqnFk8.ZwNnQHG9ukdpmsBvlNq3AkCHzWWda3m', 'student');
 INSERT IGNORE INTO users (name, email, password, role) VALUES ('Nusrat Subah', 'officer@cq.com', '$2y$10$rG4hAbHdzOnk2ckqNo9mguFj9W.JgGBQlKVmnbhQd0Sar23SRyszm', 'officer');
 
-/* ---------- default course: Differentiation Basics (8 levels with lessons and questions) ---------- */
 INSERT INTO courses (title, is_published, created_by)
   SELECT 'Differentiation Basics', 1, (SELECT id FROM users WHERE email = 'teacher@cq.com')
   FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM courses WHERE title = 'Differentiation Basics');
@@ -186,7 +177,6 @@ SET @c := (SELECT id FROM courses WHERE title = 'Differentiation Basics' ORDER B
 UPDATE courses SET is_published = 1
   WHERE id = @c AND NOT EXISTS (SELECT 1 FROM course_levels WHERE course_id = @c AND title = 'Power Rule');
 
--- Level 1: Power Rule
 INSERT INTO course_levels (course_id, title, position, rule_text, explanation, tip)
   SELECT @c, 'Power Rule', 1, 'd/dx (x^n) = n x^(n-1)', 'Bring the power down as a multiplier, then reduce the power by 1. A number in front of x stays and multiplies.', 'Write powers with ^, for example x^3.' FROM DUAL
   WHERE NOT EXISTS (SELECT 1 FROM course_levels WHERE course_id = @c AND title = 'Power Rule');
@@ -236,7 +226,6 @@ INSERT INTO course_task_answers (task_id, answer)
   SELECT @t, '8x^3' FROM DUAL
   WHERE NOT EXISTS (SELECT 1 FROM course_task_answers WHERE task_id = @t AND answer = '8x^3');
 
--- Level 2: Sum and Constant Rule
 INSERT INTO course_levels (course_id, title, position, rule_text, explanation, tip)
   SELECT @c, 'Sum and Constant Rule', 2, 'd/dx (f + g) = f'' + g'' and d/dx (constant) = 0', 'Differentiate each term separately. A plain number has no slope, so its derivative is 0. A number multiplying a term just stays in front.', 'Signs stay the same: a minus stays a minus.' FROM DUAL
   WHERE NOT EXISTS (SELECT 1 FROM course_levels WHERE course_id = @c AND title = 'Sum and Constant Rule');
@@ -292,7 +281,6 @@ INSERT INTO course_task_answers (task_id, answer)
   SELECT @t, '1+2x+3x^2' FROM DUAL
   WHERE NOT EXISTS (SELECT 1 FROM course_task_answers WHERE task_id = @t AND answer = '1+2x+3x^2');
 
--- Level 3: Trig and Exponential Basics
 INSERT INTO course_levels (course_id, title, position, rule_text, explanation, tip)
   SELECT @c, 'Trig and Exponential Basics', 3, '(sin x)'' = cos x | (cos x)'' = -sin x | (tan x)'' = sec^2 x | (e^x)'' = e^x | (ln x)'' = 1/x', 'These are standard results to memorise. e^x is special because its derivative is itself.', 'cos gets the minus sign when differentiated, sin does not.' FROM DUAL
   WHERE NOT EXISTS (SELECT 1 FROM course_levels WHERE course_id = @c AND title = 'Trig and Exponential Basics');
@@ -357,7 +345,6 @@ INSERT INTO course_task_answers (task_id, answer)
   SELECT @t, 'x^-1' FROM DUAL
   WHERE NOT EXISTS (SELECT 1 FROM course_task_answers WHERE task_id = @t AND answer = 'x^-1');
 
--- Level 4: Product Rule
 INSERT INTO course_levels (course_id, title, position, rule_text, explanation, tip)
   SELECT @c, 'Product Rule', 4, 'd/dx (u v) = u'' v + u v''', 'When two functions are multiplied, differentiate the first and keep the second, then keep the first and differentiate the second, and add the two parts.', 'Name u and v first, write u'' and v'', then combine them.' FROM DUAL
   WHERE NOT EXISTS (SELECT 1 FROM course_levels WHERE course_id = @c AND title = 'Product Rule');
@@ -489,7 +476,6 @@ INSERT INTO course_task_answers (task_id, answer)
   SELECT @t, '(e^x(x-1))/x^2' FROM DUAL
   WHERE NOT EXISTS (SELECT 1 FROM course_task_answers WHERE task_id = @t AND answer = '(e^x(x-1))/x^2');
 
--- Level 6: Chain Rule
 INSERT INTO course_levels (course_id, title, position, rule_text, explanation, tip)
   SELECT @c, 'Chain Rule', 6, 'd/dx f(g(x)) = f''(g(x)) x g''(x)', 'When one function is inside another, differentiate the outside and leave the inside alone, then multiply by the derivative of the inside.', 'Do not forget to multiply by the derivative of the inside.' FROM DUAL
   WHERE NOT EXISTS (SELECT 1 FROM course_levels WHERE course_id = @c AND title = 'Chain Rule');
@@ -563,7 +549,6 @@ INSERT INTO course_task_answers (task_id, answer)
   SELECT @t, '-sin(x^2)2x' FROM DUAL
   WHERE NOT EXISTS (SELECT 1 FROM course_task_answers WHERE task_id = @t AND answer = '-sin(x^2)2x');
 
--- Level 7: Second Derivative
 INSERT INTO course_levels (course_id, title, position, rule_text, explanation, tip)
   SELECT @c, 'Second Derivative', 7, 'f''''(x) is the derivative of f''(x)', 'Differentiate once to get f'', then differentiate that result again.', 'The second derivative shows how the slope itself is changing.' FROM DUAL
   WHERE NOT EXISTS (SELECT 1 FROM course_levels WHERE course_id = @c AND title = 'Second Derivative');
@@ -606,7 +591,6 @@ INSERT INTO course_task_answers (task_id, answer)
   SELECT @t, '2' FROM DUAL
   WHERE NOT EXISTS (SELECT 1 FROM course_task_answers WHERE task_id = @t AND answer = '2');
 
--- Level 8: Slope at a Point
 INSERT INTO course_levels (course_id, title, position, rule_text, explanation, tip)
   SELECT @c, 'Slope at a Point', 8, 'slope at x = a is f''(a)', 'First find the derivative, then substitute the x value into it.', 'On the Practice page, the orange tangent line has exactly this slope.' FROM DUAL
   WHERE NOT EXISTS (SELECT 1 FROM course_levels WHERE course_id = @c AND title = 'Slope at a Point');
